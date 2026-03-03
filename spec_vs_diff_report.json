@@ -1,0 +1,86 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T16:53:05.275Z",
+  "summary": "The diff implements a substantial portion of the frontend requirements (REQ-3 through REQ-8) using localStorage rather than a real backend actor, and the backend/main.mo file is essentially a stub that imports a blob-storage mixin with no actual habit-tracking logic. REQ-1 and REQ-2 (backend data model and actor methods) are not implemented. The frontend hooks use localStorage as a workaround instead of calling the backend canister methods.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Create a backend data model and actor methods to store habit tracking state per user: current streak, streak start date, total relapses, best streak ever, and weekly check-in history. All data must persist across canister upgrades.",
+      "reason": "backend/main.mo contains only a stub actor that includes a blob-storage mixin with no habit-tracking data model, no stable variables, and no persistence logic. None of the required fields are defined in the backend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Implement backend methods: getStatus, logRelapse, and checkIn in the Motoko actor.",
+      "reason": "backend/main.mo is a stub with no getStatus, logRelapse, or checkIn methods. The frontend hooks in useQueries.ts use localStorage exclusively instead of calling backend canister methods.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Data is fetched from the backend via React Query.",
+      "reason": "useQueries.ts fetches data from localStorage, not from the backend canister. The React Query hooks never call the actor.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Streak counter increments visually after check-in.",
+      "reason": "While the check-in mutation updates localStorage and invalidates the query, there is no evidence of a visual increment animation or optimistic update that shows the counter incrementing immediately in the UI.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "localStorage-based persistence layer for habit tracking state",
+      "reason": "The build request specifies that all backend logic must reside in a Motoko actor in backend/main.mo. The implementation instead stores all habit data in localStorage via loadState/saveState helpers, which was not requested.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Milestone progress bar showing percentage toward next streak milestone",
+      "reason": "A getMilestoneProgress function and progress bar UI were implemented in the Dashboard, but no progress bar was specified in any of the requirements.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    },
+    {
+      "description": "InternetIdentityProvider wrapping the entire app in main.tsx and useActor hook with Internet Identity integration",
+      "reason": "The build request explicitly states 'Do not use external authentication' and that the app should operate as a single-user tracker without login. Yet the implementation includes a full InternetIdentityProvider, useInternetIdentity hook, and useActor hook wired for II-based authentication.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    }
+  ],
+  "confidence": 0.88,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/RelapseConfirmModal.tsx",
+    "frontend/src/components/WeeklyProgress.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

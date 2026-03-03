@@ -1,0 +1,9 @@
+{
+  "frontend/src/App.tsx": "Root app component that wraps the Dashboard with QueryClientProvider and renders the Sonner Toaster for notifications.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for habit tracking — defines local types (DayRecord, HabitStatus), localStorage persistence helpers, and useHabitStatus/useCheckIn/useLogRelapse mutations with streak computation logic.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard page showing the hero banner, large streak counter with glow effect, best streak/relapse stats, milestone progress bar, Check In / Log Relapse action buttons, and the WeeklyProgress component.",
+  "frontend/src/components/WeeklyProgress.tsx": "Weekly 7-day grid component showing clean/relapsed/pending/future day tiles with color coding, today highlight, week labels, and auto-shows past weeks that have data.",
+  "frontend/src/components/RelapseConfirmModal.tsx": "AlertDialog confirmation modal for logging a relapse, with a supportive quote, clear cancel/confirm buttons, and loading state during mutation.",
+  "frontend/src/index.css": "Global styles with OKLCH dark/light color system, Inter + Syne fonts, custom component classes for streak number glow, streak card, day tiles, and check-in button gradient.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/Syne font families, gold/amber/surface custom color tokens mapped to OKLCH CSS variables, and pulse-glow animation keyframes."
+}

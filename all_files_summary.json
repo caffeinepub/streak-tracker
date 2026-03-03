@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Entry point for the ICP backend actor that composes in the MixinStorage blob-storage mixin.",
+  "feature_evidence.json": "Maps each product feature (dashboard stats, weekly progress, relapse logging, check-in button, dark theme) to the source files, components, and test IDs that implement them.",
+  "frontend-file-summaries.txt": "JSON dictionary of one-line descriptions for each frontend source file, used as a quick reference for the project's frontend structure.",
+  "frontend/index.css": "Defines Tailwind base imports and OKLCH CSS custom properties for light and dark color themes including background, foreground, chart, and sidebar tokens.",
+  "frontend/index.html": "Minimal HTML shell titled 'Streak Tracker' that mounts the React app via a root div and a module script pointing to main.tsx.",
+  "frontend/src/App.tsx": "Root React component that wraps the Dashboard in a QueryClientProvider and renders the Sonner toast notification system.",
+  "frontend/src/components/RelapseConfirmModal.tsx": "AlertDialog modal that warns the user their streak will reset on relapse confirmation, shows a supportive quote, and handles a loading state during submission.",
+  "frontend/src/components/WeeklyProgress.tsx": "Renders a 7-day grid for the current week and up to three past weeks with data, color-coding each day tile as clean, relapsed, pending, or future.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and caches an ICP backend actor, using the current Internet Identity and invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an InternetIdentityProvider and useInternetIdentity hook that manage AuthClient lifecycle, login/logout flow, and identity persistence for ICP authentication.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks (useHabitStatus, useCheckIn, useLogRelapse) and local-storage persistence logic for tracking habit streaks, check-ins, and relapses without a backend.",
+  "frontend/src/index.css": "Global stylesheet importing Inter/Syne fonts and Tailwind, defining OKLCH-based CSS custom properties for light/dark themes, and utility component classes like streak-number, streak-card, and day-tile variants.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app with QueryClientProvider and InternetIdentityProvider wrapping the root App component.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard page displaying the current streak, best streak, relapse count, milestone progress bar, motivational messages, weekly history, and check-in/relapse action buttons with confirmation modal.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with OKLCH color tokens, custom fonts (Inter/Syne), border radii, glow box-shadows, and animations; includes typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state manifest (version 3) describing the habit-tracking app's implemented features, architectural notes, required image assets, and feature IDs linked to requirements."
+}

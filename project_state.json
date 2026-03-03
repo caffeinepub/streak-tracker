@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Habit tracking app focused on streak management, weekly progress tracking, and relapse reduction (e.g., NoFap-style habit tracker).",
+  "architectural_notes": [
+    "Habit tracking app with streak, weekly view, and relapse reset flow"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Dark dramatic background with a large glowing golden flame or shield symbol, deep charcoal and black tones with warm amber light glow effect, cinematic and motivational mood (streak-hero-banner.dim_1200x400.png)\n- Small glowing flame icon on transparent background, warm amber and orange colors, minimal flat style (flame-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-dashboard-screen-showing-a-large-prominent-current-streak-counter-in-days-the-user-s-best-ever-streak-total-relapse-count-and-a-motivational-message-that-changes-based-on-streak-milestones-e-g-7-days-30-days-90-days",
+      "title": "Build a dashboard screen showing: a large, prominent current streak counter in days, the user's best-ever streak, total relapse count, and a motivational message that changes based on streak milestones (e.g., 7 days, 30 days, 90 days).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-weekly-progress-view-showing-a-7-day-grid-for-the-current-week-where-each-day-is-marked-as-clean-relapsed-or-not-yet-recorded-include-a-scrollable-history-of-past-weeks",
+      "title": "Build a weekly progress view showing a 7-day grid for the current week, where each day is marked as clean, relapsed, or not yet recorded. Include a scrollable history of past weeks.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-log-relapse-button-with-a-confirmation-modal-that-warns-the-user-their-streak-will-reset-on-confirmation-call-the-backend-logrelapse-method-reset-the-displayed-streak-to-0-and-show-a-supportive-non-judgmental-message-encouraging-them-to-start-again",
+      "title": "Add a 'Log Relapse' button with a confirmation modal that warns the user their streak will reset. On confirmation, call the backend logRelapse method, reset the displayed streak to 0, and show a supportive, non-judgmental message encouraging them to start again.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-check-in-today-button-on-the-dashboard-that-marks-the-current-day-as-clean-the-button-should-be-disabled-or-hidden-if-the-user-has-already-checked-in-today-or-logged-a-relapse-today",
+      "title": "Add a 'Check In Today' button on the dashboard that marks the current day as clean. The button should be disabled or hidden if the user has already checked in today or logged a relapse today.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-dark-themed-visual-design-with-deep-charcoal-backgrounds-warm-amber-and-gold-accent-colors-for-streak-milestones-bold-typography-for-the-streak-counter-and-subtle-motivational-iconography-flame-shield-or-star-motifs-enforce-this-theme-consistently-across-all-screens",
+      "title": "Apply a clean, dark-themed visual design with deep charcoal backgrounds, warm amber and gold accent colors for streak milestones, bold typography for the streak counter, and subtle motivational iconography (flame, shield, or star motifs). Enforce this theme consistently across all screens.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-display-a-hero-banner-image-for-the-app-a-dark-dramatic-background-with-a-glowing-flame-or-shield-icon-representing-resilience-and-self-discipline-used-on-the-dashboard-header",
+      "title": "Generate and display a hero banner image for the app: a dark, dramatic background with a glowing flame or shield icon representing resilience and self-discipline, used on the dashboard header.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Streak tracking - display current streak count in days",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Weekly progress view showing habit consistency over weeks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Relapse logging and reset - allow user to log a relapse and restart streak",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Motivational messages or milestones to encourage streak continuation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend data model and actor methods to store habit tracking state per user: current streak (in days), streak start date, total relapses, best streak ever, and weekly check-in history.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement backend methods: getStatus (returns current streak, best streak, relapse count, weekly history), logRelapse (resets streak, increments relapse count, records relapse date), and checkIn (marks today as successful if not already done).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Streak Tracker",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

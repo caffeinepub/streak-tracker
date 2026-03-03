@@ -1,0 +1,152 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Habit Streak Tracker with Relapse Reduction",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Build a dashboard screen showing current streak counter, best-ever streak, total relapse count, and motivational milestone messages",
+      "acceptanceCriteria": [
+        "Current streak is displayed prominently as a large number with 'days' label",
+        "Best streak and relapse count are visible on the dashboard",
+        "A milestone message appears and updates based on streak length",
+        "Data is fetched from the backend via React Query"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create the main dashboard page component. Display a large, prominent current streak counter with 'days' label, best-ever streak, total relapse count, and a dynamic motivational message based on streak milestones (7, 30, 90 days). Fetch habit tracking data from backend using React Query. Use dark theme with amber/gold accents for key metrics and bold typography for the streak counter. Include the hero banner image at the top and integrate the 'Check In Today' and 'Log Relapse' buttons on this page."
+        },
+        {
+          "path": "frontend/src/hooks/useHabitStatus.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch the current habit status from the backend getStatus method. Return current streak, best streak, relapse count, and weekly history. Handle loading and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build a weekly progress view showing a 7-day grid for the current week with clean/relapsed/pending states and scrollable past weeks history",
+      "acceptanceCriteria": [
+        "Current week displays 7 day tiles with clear visual states: clean (green), relapsed (red), pending (neutral)",
+        "Past weeks are visible by scrolling or expanding a history section",
+        "Today's tile is highlighted"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WeeklyProgress.tsx",
+          "operation": "create",
+          "description": "Create a component displaying a 7-day grid for the current week. Show each day as a tile with visual states: clean (green), relapsed (red), pending (neutral/gray). Highlight today's tile. Include a scrollable or expandable section showing past weeks' grids. Use the weekly check-in history data from the backend to populate day states. Apply dark theme with appropriate color coding."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Integrate the WeeklyProgress component into the dashboard layout below the streak counter and above action buttons."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a 'Log Relapse' button with confirmation modal that resets streak and shows supportive message",
+      "acceptanceCriteria": [
+        "Button is accessible but not accidentally easy to trigger (requires confirmation)",
+        "Confirmation modal explains streak will reset",
+        "After confirmation, streak counter resets to 0 immediately in the UI",
+        "A supportive message is shown after logging a relapse"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RelapseConfirmModal.tsx",
+          "operation": "create",
+          "description": "Create a confirmation modal component that warns the user their streak will reset to 0 if they confirm a relapse. Include clear 'Cancel' and 'Confirm' buttons. Apply dark theme styling consistent with the app. Use shadcn/ui dialog or alert dialog component if available."
+        },
+        {
+          "path": "frontend/src/hooks/useLogRelapse.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to call the backend logRelapse method. Invalidate the habit status query after success to refresh the UI. Return mutation state (loading, error, success)."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add a 'Log Relapse' button that opens the RelapseConfirmModal. On confirmation, call the useLogRelapse mutation. After successful relapse logging, display a supportive, non-judgmental message using a toast or inline notification encouraging the user to restart. Ensure the streak counter immediately reflects 0."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a 'Check In Today' button on the dashboard that marks the current day as clean, disabling after use",
+      "acceptanceCriteria": [
+        "Button calls the backend checkIn method",
+        "Button is disabled after a successful check-in for the day",
+        "Streak counter increments visually after check-in",
+        "Feedback message confirms the check-in"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCheckIn.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to call the backend checkIn method. Invalidate the habit status query after success to refresh the streak counter and weekly progress. Return mutation state."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add a 'Check In Today' button that calls the useCheckIn mutation. Disable the button if the user has already checked in today or logged a relapse today (derive this from the backend data). After a successful check-in, display a confirmation message and ensure the streak counter increments. Apply button styling consistent with the dark theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a clean, dark-themed visual design with deep charcoal backgrounds, warm amber/gold accents, bold typography, and motivational iconography",
+      "acceptanceCriteria": [
+        "Dark background is used across all pages",
+        "Amber/gold accents are used for streak numbers and milestone indicators",
+        "Typography is bold and legible for key metrics",
+        "Visual theme is consistent across dashboard, weekly view, and modals"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to enforce a dark theme with deep charcoal and black backgrounds. Define CSS variables or Tailwind utility classes for amber/gold accent colors (#FFA500, #FFD700 range). Set bold, legible font weights for headings and key metrics. Ensure consistent styling across all components."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme with custom color definitions for dark charcoal backgrounds (e.g., '#1a1a1a', '#0d0d0d') and warm amber/gold accent colors (e.g., 'amber-500', 'gold-400'). Configure typography settings to support bold, prominent text for the streak counter and headings."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component wrapping all pages with consistent dark background, padding, and typography. This ensures the dark theme and design system are applied uniformly. Include any global header or navigation if needed."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the Dashboard page (and any other pages) with the Layout component to ensure consistent dark theme application across the entire app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Generate and display a hero banner image with a glowing flame or shield icon on the dashboard header",
+      "acceptanceCriteria": [
+        "Banner image is rendered at the top of the dashboard",
+        "Image is loaded from frontend/public/assets/generated",
+        "Image fits consistently across screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add an <img> element at the top of the dashboard header that loads the generated hero banner image from frontend/public/assets/generated/streak-hero-banner.dim_1200x400.png. Use responsive styling (e.g., w-full, object-cover) to ensure the image fits consistently across screen sizes. Apply dark theme styling to the surrounding header area."
+        },
+        {
+          "path": "frontend/src/components/WeeklyProgress.tsx",
+          "operation": "modify",
+          "description": "Optionally integrate the small flame icon (frontend/public/assets/generated/flame-icon.dim_128x128.png) next to the streak counter or as a visual indicator for clean days in the weekly grid. This adds motivational iconography consistent with the app theme."
+        }
+      ]
+    }
+  ]
+}

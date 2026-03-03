@@ -1,0 +1,170 @@
+{
+  "kind": "build_request",
+  "title": "Habit Streak Tracker with Relapse Reduction",
+  "projectName": "StreakGuard",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor methods to store habit tracking state per user: current streak (in days), streak start date, total relapses, best streak ever, and weekly check-in history.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "habit tracking like mastubration of streaks weeks relapse reduction"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores streak start date and computes current streak in days",
+        "Backend tracks total relapse count and best-ever streak",
+        "Backend stores a list of weekly check-in records (date + status)",
+        "All data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend methods: getStatus (returns current streak, best streak, relapse count, weekly history), logRelapse (resets streak, increments relapse count, records relapse date), and checkIn (marks today as successful if not already done).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "streaks weeks relapse reduction"
+        ]
+      },
+      "acceptanceCriteria": [
+        "getStatus returns all tracking fields correctly",
+        "logRelapse resets streak to 0 and records the relapse date",
+        "checkIn records a successful day and keeps streak alive",
+        "Calling checkIn twice on the same day has no duplicate effect"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a dashboard screen showing: a large, prominent current streak counter in days, the user's best-ever streak, total relapse count, and a motivational message that changes based on streak milestones (e.g., 7 days, 30 days, 90 days).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "streaks weeks relapse reduction"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Current streak is displayed prominently as a large number with 'days' label",
+        "Best streak and relapse count are visible on the dashboard",
+        "A milestone message appears and updates based on streak length",
+        "Data is fetched from the backend via React Query"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a weekly progress view showing a 7-day grid for the current week, where each day is marked as clean, relapsed, or not yet recorded. Include a scrollable history of past weeks.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "weeks relapse reduction"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Current week displays 7 day tiles with clear visual states: clean (green), relapsed (red), pending (neutral)",
+        "Past weeks are visible by scrolling or expanding a history section",
+        "Today's tile is highlighted"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a 'Log Relapse' button with a confirmation modal that warns the user their streak will reset. On confirmation, call the backend logRelapse method, reset the displayed streak to 0, and show a supportive, non-judgmental message encouraging them to start again.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "relapse reduction"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Button is accessible but not accidentally easy to trigger (requires confirmation)",
+        "Confirmation modal explains streak will reset",
+        "After confirmation, streak counter resets to 0 immediately in the UI",
+        "A supportive message is shown after logging a relapse"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a 'Check In Today' button on the dashboard that marks the current day as clean. The button should be disabled or hidden if the user has already checked in today or logged a relapse today.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "streaks weeks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Button calls the backend checkIn method",
+        "Button is disabled after a successful check-in for the day",
+        "Streak counter increments visually after check-in",
+        "Feedback message confirms the check-in"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a clean, dark-themed visual design with deep charcoal backgrounds, warm amber and gold accent colors for streak milestones, bold typography for the streak counter, and subtle motivational iconography (flame, shield, or star motifs). Enforce this theme consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark background is used across all pages",
+        "Amber/gold accents are used for streak numbers and milestone indicators",
+        "Typography is bold and legible for key metrics",
+        "Visual theme is consistent across dashboard, weekly view, and modals"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and display a hero banner image for the app: a dark, dramatic background with a glowing flame or shield icon representing resilience and self-discipline, used on the dashboard header.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Banner image is rendered at the top of the dashboard",
+        "Image is loaded from frontend/public/assets/generated",
+        "Image fits consistently across screen sizes"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor in backend/main.mo",
+    "Do not use external authentication; the app can operate as a single-user tracker without login for simplicity",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Multi-user or social features (leaderboards, sharing streaks)",
+    "Push notifications or email reminders",
+    "Integration with any external health or fitness APIs",
+    "Paid subscriptions or premium tiers"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark dramatic background with a large glowing golden flame or shield symbol, deep charcoal and black tones with warm amber light glow effect, cinematic and motivational mood (streak-hero-banner.dim_1200x400.png)",
+      "Small glowing flame icon on transparent background, warm amber and orange colors, minimal flat style (flame-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

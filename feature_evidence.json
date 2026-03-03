@@ -1,0 +1,124 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-dashboard-screen-showing-a-large-prominent-current-streak-counter-in-days-the-user-s-best-ever-streak-total-relapse-count-and-a-motivational-message-that-changes-based-on-streak-milestones-e-g-7-days-30-days-90-days",
+      "featureTitle": "Build a dashboard screen showing: a large, prominent current streak counter in days, the user's best-ever streak, total relapse count, and a motivational message that changes based on streak milestones (e.g., 7 days, 30 days, 90 days).",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-weekly-progress-view-showing-a-7-day-grid-for-the-current-week-where-each-day-is-marked-as-clean-relapsed-or-not-yet-recorded-include-a-scrollable-history-of-past-weeks",
+      "featureTitle": "Build a weekly progress view showing a 7-day grid for the current week, where each day is marked as clean, relapsed, or not yet recorded. Include a scrollable history of past weeks.",
+      "files": [
+        "frontend/src/components/WeeklyProgress.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-log-relapse-button-with-a-confirmation-modal-that-warns-the-user-their-streak-will-reset-on-confirmation-call-the-backend-logrelapse-method-reset-the-displayed-streak-to-0-and-show-a-supportive-non-judgmental-message-encouraging-them-to-start-again",
+      "featureTitle": "Add a 'Log Relapse' button with a confirmation modal that warns the user their streak will reset. On confirmation, call the backend logRelapse method, reset the displayed streak to 0, and show a supportive, non-judgmental message encouraging them to start again.",
+      "files": [
+        "frontend/src/components/RelapseConfirmModal.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-check-in-today-button-on-the-dashboard-that-marks-the-current-day-as-clean-the-button-should-be-disabled-or-hidden-if-the-user-has-already-checked-in-today-or-logged-a-relapse-today",
+      "featureTitle": "Add a 'Check In Today' button on the dashboard that marks the current day as clean. The button should be disabled or hidden if the user has already checked in today or logged a relapse today.",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-clean-dark-themed-visual-design-with-deep-charcoal-backgrounds-warm-amber-and-gold-accent-colors-for-streak-milestones-bold-typography-for-the-streak-counter-and-subtle-motivational-iconography-flame-shield-or-star-motifs-enforce-this-theme-consistently-across-all-screens",
+      "featureTitle": "Apply a clean, dark-themed visual design with deep charcoal backgrounds, warm amber and gold accent colors for streak milestones, bold typography for the streak counter, and subtle motivational iconography (flame, shield, or star motifs). Enforce this theme consistently across all screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-display-a-hero-banner-image-for-the-app-a-dark-dramatic-background-with-a-glowing-flame-or-shield-icon-representing-resilience-and-self-discipline-used-on-the-dashboard-header",
+      "featureTitle": "Generate and display a hero banner image for the app: a dark, dramatic background with a glowing flame or shield icon representing resilience and self-discipline, used on the dashboard header.",
+      "files": [
+        "frontend/src/components/WeeklyProgress.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
